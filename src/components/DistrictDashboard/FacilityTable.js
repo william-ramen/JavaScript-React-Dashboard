@@ -71,42 +71,46 @@ function FacilityTable({
         </div>
       </div>
 
-      <TableContainer className="text-xs xl:text-base">
-        <WTable>
-          <TableHeader>
-            <tr className="sticky top-0 whitespace-pre">
-              {columns.map((item, i) => (
-                <TableCell key={i}>{item}</TableCell>
-              ))}
-            </tr>
-          </TableHeader>
-          <TableBody>
-            {tableData.length > 0 &&
-              tableData.map((h, i) => (
-                <TableRow key={i}>
-                  {h.map((r, j) => (
-                    <TableCell key={j}>
-                      {j === 0 ? (
-                        <div className="flex flex-col w-32 whitespace-pre-wrap">
-                          <p className="text-xs font-semibold xl:text-sm">
-                            {r[0]}
-                          </p>
-                          <p className="dark:text-gray-400 text-gray-600 text-xxs xl:text-xs">
-                            {r[1]}
-                          </p>
-                          <p className="dark:text-gray-400 text-gray-600 text-xxs xl:text-xs">
-                            {r[2]}
-                          </p>
-                        </div>
-                      ) : (
-                        r
-                      )}
-                    </TableCell>
-                  ))}
-                </TableRow>
-              ))}
-          </TableBody>
-        </WTable>
+      <TableContainer className="text-xs shadow-md overflow-hidden xl:text-base">
+        <div className="h-screen overflow-auto overscroll-auto">
+          <table className="w-full">
+            <TableHeader>
+              <tr className="sticky top-0 text-center whitespace-pre bg-gray-100 dark:bg-gray-700">
+                {columns.map((item, i) => (
+                  <th className="" key={i}>
+                    {item}
+                  </th>
+                ))}
+              </tr>
+            </TableHeader>
+            <TableBody className="flex-1 overflow-scroll">
+              {tableData.length > 0 &&
+                tableData.map((row, i) => (
+                  <TableRow key={i}>
+                    {row.map((col, j) => (
+                      <TableCell key={j}>
+                        {j === 0 ? (
+                          <div className="flex flex-col w-32 whitespace-pre-wrap">
+                            <p className="text-xs font-semibold xl:text-sm">
+                              {col[0]}
+                            </p>
+                            <p className="dark:text-gray-400 text-gray-600 text-xxs xl:text-xs">
+                              {col[1]}
+                            </p>
+                            <p className="dark:text-gray-400 text-gray-600 text-xxs xl:text-xs">
+                              {col[2]}
+                            </p>
+                          </div>
+                        ) : (
+                          col
+                        )}
+                      </TableCell>
+                    ))}
+                  </TableRow>
+                ))}
+            </TableBody>
+          </table>
+        </div>
         <TableFooter>
           <Pagination
             totalResults={filteredData.length}
